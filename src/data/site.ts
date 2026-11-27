@@ -12,8 +12,8 @@ export interface SiteConfig {
   readonly designerName: string;
   readonly location: string;
   /**
-   * TODO: Ganti nomor WhatsApp placeholder di bawah ini dengan nomor aktif Anda
-   * dalam format kode negara tanpa tanda `+` atau spasi (contoh: "6281234567890").
+   * Nomor WhatsApp aktif untuk semua tombol & form brief
+   * (format internasional tanpa tanda `+` atau spasi).
    */
   readonly whatsappNumber: string;
   readonly whatsappGreeting: string;
@@ -29,8 +29,7 @@ export const SITE_CONFIG: SiteConfig = {
   brandName: "Agan Branding",
   designerName: "Muhammad Ivan Banalfa",
   location: "Indonesia",
-  // TODO: Ganti dengan nomor WhatsApp aktif Anda (format internasional tanpa +, contoh: 6281234567890)
-  whatsappNumber: "6281200000000",
+  whatsappNumber: "6281227044606",
   whatsappGreeting:
     "Halo Agan Branding! Saya tertarik mendiskusikan kebutuhan desain untuk produk saya.",
   instagramBrand: {
