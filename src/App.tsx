@@ -1,0 +1,108 @@
+import { useCallback, useEffect, useState } from "react";
+import { BriefSection } from "./components/BriefSection.tsx";
+import { CaseStudyModal } from "./components/CaseStudyModal.tsx";
+import { Footer } from "./components/Footer.tsx";
+import { Header } from "./components/Header.tsx";
+import { Hero } from "./components/Hero.tsx";
+import { PortfolioSection } from "./components/PortfolioSection.tsx";
+import { ProcessAboutSection } from "./components/ProcessAboutSection.tsx";
+import { ServicesSection } from "./components/ServicesSection.tsx";
+import { PROJECTS } from "./data/projects.ts";
+import type { ServiceId } from "./data/site.ts";
+import { parseProjectHash, toProjectHash } from "./lib/projects.ts";
+
+function findProjectByHash(hash: string) {
+  const slug = parseProjectHash(hash);
+  if (slug === null) {
+    return null;
+  }
+  return PROJECTS.find((item) => item.slug === slug) ?? null;
+}
+
+export function App(): React.JSX.Element {
+  const [activeSlug, setActiveSlug] = useState<string | null>(() => {
+    const found = findProjectByHash(window.location.hash);
+    return found ? found.slug : null;
+  });
+  const [selectedServices, setSelectedServices] = useState<Array<ServiceId>>([
+    "desain-logo",
+  ]);
+
+  useEffect(() => {
+    function handleHashChange(): void {
+      const found = findProjectByHash(window.location.hash);
+      setActiveSlug(found ? found.slug : null);
+    }
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, []);
+
+  const openProject = useCallback((slug: string) => {
+    setActiveSlug(slug);
+    const nextHash = toProjectHash(slug);
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, "", nextHash);
+    }
+  }, []);
+
+  const closeProject = useCallback(() => {
+    setActiveSlug(null);
+    if (parseProjectHash(window.location.hash) !== null) {
+      window.history.pushState(null, "", "#karya");
+    }
+  }, []);
+
+  const toggleBriefService = useCallback((serviceId: ServiceId) => {
+    setSelectedServices((prev) =>
+      prev.includes(serviceId)
+        ? prev.filter((item) => item !== serviceId)
+        : [...prev, serviceId],
+    );
+  }, []);
+
+  const selectServiceAndScroll = useCallback((serviceId: ServiceId) => {
+    setActiveSlug(null);
+    setSelectedServices((prev) =>
+      prev.includes(serviceId) ? prev : [...prev, serviceId],
+    );
+    window.history.replaceState(null, "", "#kontak");
+    const target = document.getElementById("kontak");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
+
+  const activeProject =
+    activeSlug !== null
+      ? (PROJECTS.find((item) => item.slug === activeSlug) ?? null)
+      : null;
+
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero onOpenProject={openProject} />
+        <PortfolioSection
+          onOpenProject={openProject}
+          onSelectServiceAndScroll={selectServiceAndScroll}
+        />
+        <ServicesSection onSelectService={selectServiceAndScroll} />
+        <ProcessAboutSection />
+        <BriefSection
+          onToggleService={toggleBriefService}
+          selectedServices={selectedServices}
+        />
+      </main>
+      <Footer />
+      <CaseStudyModal
+        onClose={closeProject}
+        onConsultService={selectServiceAndScroll}
+        onNavigateProject={openProject}
+        project={activeProject}
+      />
+    </>
+  );
+}
