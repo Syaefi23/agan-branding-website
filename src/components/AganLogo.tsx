@@ -7,7 +7,7 @@ export function AganLogo({
   variant = "dark",
   height = 36,
 }: AganLogoProps): React.JSX.Element {
-  const fill = variant === "light" ? "#FFFFFF" : "#002654";
+  const fill = variant === "light" ? "#FFFFFF" : "#0A1A33";
 
   return (
     <svg
@@ -27,7 +27,7 @@ export function AganLogo({
       />
       <text
         fill={fill}
-        fontFamily="'Bricolage Grotesque', 'Schibsted Grotesk', sans-serif"
+        fontFamily="'Schibsted Grotesk', sans-serif"
         fontSize="24"
         fontWeight="700"
         letterSpacing="-0.04em"
@@ -38,10 +38,10 @@ export function AganLogo({
       </text>
       <text
         fill={fill}
-        fontFamily="'IBM Plex Mono', monospace"
+        fontFamily="'Schibsted Grotesk', sans-serif"
         fontSize="9.5"
-        fontWeight="600"
-        letterSpacing="0.2em"
+        fontWeight="700"
+        letterSpacing="0.18em"
         x="48"
         y="38.5"
       >

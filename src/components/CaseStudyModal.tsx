@@ -67,7 +67,7 @@ function KakYantiDeepDive({
   return (
     <>
       <div>
-        <span className="mono-label">
+        <span className="editorial-label">
           Eksplorasi Dua Arah Konsep (9 Slide Presentasi)
         </span>
         <div className="concept-tabs" role="tablist">
@@ -131,7 +131,7 @@ function KakYantiDeepDive({
           </div>
 
           <div>
-            <span className="mono-label">
+            <span className="editorial-label">
               Palet Warna Asli (Klik untuk salin kode HEX)
             </span>
             <div className="swatch-grid">
@@ -147,7 +147,7 @@ function KakYantiDeepDive({
                     }}
                     style={{
                       backgroundColor: swatch.hex,
-                      color: swatch.lightText ? "#FFFFFF" : "#121316",
+                      color: swatch.lightText ? "#FFFFFF" : "#0A1A33",
                     }}
                     type="button"
                   >
@@ -166,8 +166,8 @@ function KakYantiDeepDive({
 
           <div className="concept-two-col">
             {activeConcept.fonts.map((font) => (
-              <div className="process-card" key={font.role}>
-                <span className="mono-label">{font.role}</span>
+              <div className="modal-deliverables-box" key={font.role}>
+                <span className="editorial-label">{font.role}</span>
                 <h3>{font.name}</h3>
               </div>
             ))}
@@ -182,7 +182,7 @@ function KakYantiDeepDive({
 
           {patternImage ? (
             <div>
-              <span className="mono-label">
+              <span className="editorial-label">
                 Pattern Khusus Rempah-Rempah Nusantara
               </span>
               <div className="modal-frame modal-frame-spaced">
@@ -221,7 +221,7 @@ function CaseStudyBody({
   return (
     <div className="modal-sheet">
       <div className="modal-topbar">
-        <span className="mono-label">
+        <span className="editorial-label">
           Studi Kasus {project.index} · {project.title}
         </span>
         <button
@@ -239,24 +239,24 @@ function CaseStudyBody({
         <div className="modal-hero-header">
           <span className="discipline-badge">{project.discipline}</span>
           <h2 id="case-study-title">{project.title}</h2>
-          <p className="hero-lead modal-hero-lead">{project.summary}</p>
+          <p className="modal-hero-lead">{project.summary}</p>
         </div>
 
         <div className="modal-facts">
           <div>
-            <span className="mono-label">Klien</span>
+            <span className="editorial-label">Klien</span>
             <p className="modal-fact-value">{project.client}</p>
           </div>
           <div>
-            <span className="mono-label">Tahun</span>
+            <span className="editorial-label">Tahun</span>
             <p className="modal-fact-value">{project.year}</p>
           </div>
           <div>
-            <span className="mono-label">Bidang</span>
+            <span className="editorial-label">Bidang</span>
             <p className="modal-fact-value">{project.discipline}</p>
           </div>
           <div>
-            <span className="mono-label">Hasil Kerja</span>
+            <span className="editorial-label">Hasil Kerja</span>
             <p className="modal-fact-value">
               {project.deliverables.length} hasil kerja
             </p>
@@ -282,8 +282,8 @@ function CaseStudyBody({
                     src={project.detailImage}
                   />
                 </div>
-                <div className="process-card">
-                  <span className="mono-label">Hasil Kerja Proyek</span>
+                <div className="modal-deliverables-box">
+                  <span className="editorial-label">Hasil Kerja Proyek</span>
                   <ul className="service-deliverables service-deliverables-single">
                     {project.deliverables.map((item) => (
                       <li key={item}>{item}</li>
@@ -296,8 +296,8 @@ function CaseStudyBody({
         )}
 
         {!project.detailImage ? (
-          <div className="process-card">
-            <span className="mono-label">Hasil Kerja Proyek</span>
+          <div className="modal-deliverables-box">
+            <span className="editorial-label">Hasil Kerja Proyek</span>
             <ul className="service-deliverables modal-deliverables-grid">
               {project.deliverables.map((item) => (
                 <li key={item}>{item}</li>

@@ -1,15 +1,8 @@
 import { PROCESS_STEPS, SITE_CONFIG } from "../data/site.ts";
-import { useReveal } from "../hooks/useReveal.ts";
 
 export function ProcessAboutSection(): React.JSX.Element {
-  const { ref, visible } = useReveal<HTMLElement>();
-
   return (
-    <section
-      className={`process-section reveal ${visible ? "is-visible" : ""}`}
-      id="proses"
-      ref={ref}
-    >
+    <section className="process-section" id="proses">
       <div className="container">
         <div className="section-header">
           <div>
@@ -23,9 +16,9 @@ export function ProcessAboutSection(): React.JSX.Element {
           </p>
         </div>
 
-        <div className="process-grid">
+        <div className="process-table">
           {PROCESS_STEPS.map((step) => (
-            <article className="process-card" key={step.index}>
+            <article className="process-cell" key={step.index}>
               <h3 className="process-step-title">
                 <span className="process-step-num">{step.index}</span>
                 <span>{step.title}</span>
@@ -35,7 +28,7 @@ export function ProcessAboutSection(): React.JSX.Element {
           ))}
         </div>
 
-        <div className="about-strip">
+        <div className="about-colophon">
           <div className="about-strip-copy">
             <h3>{SITE_CONFIG.designerName}</h3>
             <p className="about-role">
@@ -50,7 +43,7 @@ export function ProcessAboutSection(): React.JSX.Element {
 
           <div className="social-pills">
             <a
-              className="btn btn-secondary"
+              className="btn btn-colophon-link"
               href={SITE_CONFIG.instagramBrand.url}
               rel="noopener noreferrer"
               target="_blank"
@@ -58,7 +51,7 @@ export function ProcessAboutSection(): React.JSX.Element {
               Instagram {SITE_CONFIG.instagramBrand.handle} ↗
             </a>
             <a
-              className="btn btn-secondary"
+              className="btn btn-colophon-link"
               href={SITE_CONFIG.instagramDesigner.url}
               rel="noopener noreferrer"
               target="_blank"

@@ -2,7 +2,6 @@ import { useState } from "react";
 import type { Project, ProjectFilter } from "../data/projects.ts";
 import { PROJECT_FILTERS, PROJECTS } from "../data/projects.ts";
 import type { ServiceId } from "../data/site.ts";
-import { useReveal } from "../hooks/useReveal.ts";
 import { filterProjects } from "../lib/projects.ts";
 
 interface PortfolioSectionProps {
@@ -10,7 +9,7 @@ interface PortfolioSectionProps {
   readonly onSelectServiceAndScroll: (service: ServiceId) => void;
 }
 
-function ProjectCard({
+function ProjectSpread({
   project,
   featuredLayout,
   wideLayout,
@@ -59,7 +58,7 @@ function ProjectCard({
         <div>
           <div className="project-card-top">
             <span className="discipline-badge">{project.discipline}</span>
-            <span className="mono-label">
+            <span className="editorial-label">
               {project.index} / {project.year}
             </span>
           </div>
@@ -68,7 +67,10 @@ function ProjectCard({
           <p className="project-summary">{project.summary}</p>
 
           {showHighlights ? (
-            <ul aria-label="Ringkasan hasil kerja" className="project-deliverable-tags">
+            <ul
+              aria-label="Ringkasan hasil kerja"
+              className="project-deliverable-tags"
+            >
               {project.deliverables.slice(0, 3).map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -77,7 +79,7 @@ function ProjectCard({
         </div>
 
         <div className="project-card-footer">
-          <span className="mono-label">{project.client}</span>
+          <span className="editorial-label">{project.client}</span>
           <button
             className="project-open-btn"
             onClick={() => {
@@ -98,7 +100,6 @@ export function PortfolioSection({
   onSelectServiceAndScroll,
 }: PortfolioSectionProps): React.JSX.Element {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
-  const { ref, visible } = useReveal<HTMLElement>();
 
   const visibleProjects = filterProjects(PROJECTS, activeFilter);
   const featured =
@@ -110,11 +111,7 @@ export function PortfolioSection({
     : visibleProjects;
 
   return (
-    <section
-      className={`portfolio-section reveal ${visible ? "is-visible" : ""}`}
-      id="karya"
-      ref={ref}
-    >
+    <section className="portfolio-section" id="karya">
       <div className="container">
         <div className="section-header">
           <div>
@@ -149,7 +146,7 @@ export function PortfolioSection({
 
         <div className="projects-stack">
           {featured ? (
-            <ProjectCard
+            <ProjectSpread
               featuredLayout
               onOpen={onOpenProject}
               project={featured}
@@ -164,7 +161,7 @@ export function PortfolioSection({
                   gridProjects.length % 2 === 1 &&
                   index === gridProjects.length - 1;
                 return (
-                  <ProjectCard
+                  <ProjectSpread
                     featuredLayout={false}
                     key={project.slug}
                     onOpen={onOpenProject}

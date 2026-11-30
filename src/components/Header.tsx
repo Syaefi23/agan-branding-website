@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SITE_CONFIG } from "../data/site.ts";
 import { AganLogo } from "./AganLogo.tsx";
 
 type SectionId = "karya" | "layanan" | "proses" | "kontak";
@@ -48,9 +49,13 @@ export function Header(): React.JSX.Element {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a aria-label="Beranda Agan Branding" className="brand-link" href="#top">
-          <AganLogo height={34} variant="dark" />
-        </a>
+        <div className="header-brand-group">
+          <a aria-label="Beranda Agan Branding" className="brand-link" href="#top">
+            <AganLogo height={32} variant="dark" />
+          </a>
+          <span aria-hidden="true" className="header-divider" />
+          <span className="header-founder">{SITE_CONFIG.designerName}</span>
+        </div>
 
         <nav aria-label="Navigasi utama" className="header-nav">
           <a
@@ -58,7 +63,7 @@ export function Header(): React.JSX.Element {
             className={activeSection === "karya" ? "is-active" : undefined}
             href="#karya"
           >
-            Karya Pilihan
+            Karya
           </a>
           <a
             aria-current={activeSection === "layanan" ? "location" : undefined}
@@ -72,13 +77,16 @@ export function Header(): React.JSX.Element {
             className={activeSection === "proses" ? "is-active" : undefined}
             href="#proses"
           >
-            Proses Kerja
+            Proses
+          </a>
+          <a
+            aria-current={activeSection === "kontak" ? "location" : undefined}
+            className={`header-brief-link ${activeSection === "kontak" ? "is-active" : ""}`}
+            href="#kontak"
+          >
+            Brief
           </a>
         </nav>
-
-        <a className="btn btn-primary header-cta" href="#kontak">
-          Brief Proyek
-        </a>
       </div>
 
       <nav aria-label="Navigasi cepat" className="mobile-nav-bar">

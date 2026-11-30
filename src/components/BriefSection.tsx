@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ServiceId } from "../data/site.ts";
 import { SERVICES, SITE_CONFIG } from "../data/site.ts";
-import { useReveal } from "../hooks/useReveal.ts";
 import type { BriefValidationErrors } from "../lib/brief.ts";
 import {
   buildWhatsAppUrl,
@@ -23,14 +22,14 @@ interface BriefDraft {
   notes: string;
 }
 
-const DRAFT_STORAGE_KEY = "agan-brief-draft-v1";
-
 interface RawBriefDraft {
   name?: unknown;
   businessName?: unknown;
   budget?: unknown;
   notes?: unknown;
 }
+
+const DRAFT_STORAGE_KEY = "agan-brief-draft-v1";
 
 function isRawBriefDraft(value: unknown): value is RawBriefDraft {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -70,7 +69,6 @@ export function BriefSection({
   onToggleService,
   onResetServices,
 }: BriefSectionProps): React.JSX.Element {
-  const { ref, visible } = useReveal<HTMLElement>();
   const [initialDraft] = useState<BriefDraft>(loadDraft);
   const [name, setName] = useState(initialDraft.name);
   const [businessName, setBusinessName] = useState(initialDraft.businessName);
@@ -231,11 +229,7 @@ export function BriefSection({
     notes.length > 0;
 
   return (
-    <section
-      className={`brief-section reveal ${visible ? "is-visible" : ""}`}
-      id="kontak"
-      ref={ref}
-    >
+    <section className="brief-section" id="kontak">
       <div className="container">
         <div className="brief-layout">
           <div className="brief-aside">
@@ -252,12 +246,14 @@ export function BriefSection({
             </p>
 
             <div className="brief-reassurance">
-              <strong>Konsultasi awal gratis · Estimasi balasan &lt; 2 jam kerja</strong>
+              <strong>
+                Konsultasi awal gratis · Estimasi balasan &lt; 2 jam kerja
+              </strong>
               <span>Senin–Sabtu · Draft brief tersimpan otomatis di tab ini</span>
             </div>
 
             <div className="quick-wa-card">
-              <span className="mono-label">Jalur Cepat WhatsApp</span>
+              <span className="editorial-label">Jalur Cepat WhatsApp</span>
               <p>
                 Lebih nyaman ngobrol santai dulu tanpa mengisi form? Langsung
                 chat via WhatsApp.
@@ -453,8 +449,8 @@ export function BriefSection({
               />
             </div>
 
-            <div className="brief-preview" aria-live="polite">
-              <span className="mono-label">Pratinjau Pesan WhatsApp</span>
+            <div aria-live="polite" className="brief-preview">
+              <span className="editorial-label">Pratinjau Pesan WhatsApp</span>
               <pre>{livePreviewMessage}</pre>
             </div>
 

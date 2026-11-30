@@ -1,6 +1,5 @@
 import type { ServiceId } from "../data/site.ts";
 import { SERVICES } from "../data/site.ts";
-import { useReveal } from "../hooks/useReveal.ts";
 
 interface ServicesSectionProps {
   readonly onSelectService: (serviceId: ServiceId) => void;
@@ -9,14 +8,8 @@ interface ServicesSectionProps {
 export function ServicesSection({
   onSelectService,
 }: ServicesSectionProps): React.JSX.Element {
-  const { ref, visible } = useReveal<HTMLElement>();
-
   return (
-    <section
-      className={`services-section reveal ${visible ? "is-visible" : ""}`}
-      id="layanan"
-      ref={ref}
-    >
+    <section className="services-section" id="layanan">
       <div className="container">
         <div className="section-header">
           <div>
