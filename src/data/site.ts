@@ -44,8 +44,7 @@ export const SITE_CONFIG: SiteConfig = {
     "< Rp 2 Juta",
     "Rp 2 – 5 Juta",
     "Rp 5 – 10 Juta",
-    "> Rp 10 Juta / Custom",
-    "Belum pasti — diskusi dulu",
+    "> Rp 10 Juta / Diskusi Dulu",
   ],
 };
 
@@ -86,7 +85,7 @@ export const SERVICES: ReadonlyArray<ServiceItem> = [
       "Tata letak depan-belakang & informasi izin edar",
       "Komposisi foto produk, klaim unggulan & tipografi",
       "Mockup 3D realistis untuk presentasi & promosi",
-      "File siap cetak (CMYK/print-ready dieline)",
+      "File siap cetak (CMYK & pola potong kemasan)",
     ],
     filterCategory: "kemasan",
   },

@@ -34,7 +34,7 @@ export function Footer(): React.JSX.Element {
                   <a href="#proses">Proses Kerja</a>
                 </li>
                 <li>
-                  <a href="#kontak">Mulai Proyek</a>
+                  <a href="#kontak">Brief Proyek</a>
                 </li>
               </ul>
             </div>
@@ -62,7 +62,7 @@ export function Footer(): React.JSX.Element {
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    {SITE_CONFIG.instagramDesigner.handle} ↗
+                    Instagram Desainer {SITE_CONFIG.instagramDesigner.handle} ↗
                   </a>
                 </li>
               </ul>

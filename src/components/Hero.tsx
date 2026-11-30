@@ -10,7 +10,7 @@ export function Hero({ onOpenProject }: HeroProps): React.JSX.Element {
       <div className="container">
         <div className="hero-meta">
           <span className="mono-label">
-            Creative Studio · {SITE_CONFIG.location} · oleh {SITE_CONFIG.designerName}
+            Studio Visual · {SITE_CONFIG.location} · {SITE_CONFIG.designerName}
           </span>
           <span className="hero-status">
             <span aria-hidden="true" className="status-dot" />
@@ -41,9 +41,15 @@ export function Hero({ onOpenProject }: HeroProps): React.JSX.Element {
             </div>
 
             <div aria-label="Cakupan layanan" className="hero-pillars">
-              <span className="pillar-tag">01 · Desain Logo &amp; Branding</span>
-              <span className="pillar-tag">02 · Desain Kemasan Produk</span>
-              <span className="pillar-tag">03 · Gambar Promosi Produk</span>
+              <a className="pillar-link" href="#layanan">
+                Desain Logo &amp; Branding
+              </a>
+              <a className="pillar-link" href="#layanan">
+                Desain Kemasan Produk
+              </a>
+              <a className="pillar-link" href="#layanan">
+                Gambar Promosi Produk
+              </a>
             </div>
           </div>
 
@@ -55,13 +61,16 @@ export function Hero({ onOpenProject }: HeroProps): React.JSX.Element {
               }}
               type="button"
             >
-              <img
-                alt="Identitas visual Warung Nasi Kak Yanti dengan ilustrasi maskot"
-                src="/assets/projects/kak-yanti/slide-01.webp"
-              />
+              <span className="hero-thumb-media">
+                <img
+                  alt="Mockup topi, papan nama, dan apron Warung Nasi Kak Yanti"
+                  className="hero-thumb-img-bottom"
+                  src="/assets/projects/kak-yanti/slide-05.webp"
+                />
+              </span>
               <span className="hero-thumb-caption">
                 <span>Warung Nasi Kak Yanti</span>
-                <span>Studi Kasus</span>
+                <span className="hero-thumb-tag">Studi Kasus</span>
               </span>
             </button>
 
@@ -72,13 +81,15 @@ export function Hero({ onOpenProject }: HeroProps): React.JSX.Element {
               }}
               type="button"
             >
-              <img
-                alt="Desain kemasan pouch Sweetoes Keripik Jamur"
-                src="/assets/projects/sweetoes-cover.webp"
-              />
+              <span className="hero-thumb-media">
+                <img
+                  alt="Desain kemasan pouch Sweetoes Keripik Jamur"
+                  src="/assets/projects/sweetoes-cover.webp"
+                />
+              </span>
               <span className="hero-thumb-caption">
                 <span>Sweetoes</span>
-                <span>Kemasan</span>
+                <span className="hero-thumb-tag">Kemasan</span>
               </span>
             </button>
 
@@ -89,13 +100,15 @@ export function Hero({ onOpenProject }: HeroProps): React.JSX.Element {
               }}
               type="button"
             >
-              <img
-                alt="Grid geometris logo HACKTA Tech Academy"
-                src="/assets/projects/hackta-cover.webp"
-              />
+              <span className="hero-thumb-media">
+                <img
+                  alt="Ikon aplikasi dan sistem pola grafis modular HACKTA Tech Academy"
+                  src="/assets/projects/hackta-detail.webp"
+                />
+              </span>
               <span className="hero-thumb-caption">
                 <span>HACKTA</span>
-                <span>Logo &amp; Digital</span>
+                <span className="hero-thumb-tag">Logo &amp; Digital</span>
               </span>
             </button>
           </div>

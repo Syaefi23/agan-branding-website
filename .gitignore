@@ -1,7 +1,6 @@
 node_modules
 dist
 .vercel
+.impeccable
 .DS_Store
 *.local
-
-.vercel

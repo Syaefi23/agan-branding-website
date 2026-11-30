@@ -20,12 +20,26 @@ body {
   color: var(--ink-primary);
   line-height: 1.6;
   overflow-x: clip;
+  caret-color: var(--bg-navy);
+}
+
+::selection {
+  background-color: var(--bg-navy);
+  color: var(--ink-on-navy);
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 button,
@@ -70,13 +84,22 @@ a {
   margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
+.section-header-lead {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
 .section-title {
-  margin: 0.5rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .btn {
@@ -135,18 +158,22 @@ a {
   background-color: var(--accent-cobalt-hover);
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal — starts visible so anchor jumps & fast scrolls never clip */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity var(--duration-slow) var(--ease-editorial),
-    transform var(--duration-slow) var(--ease-editorial);
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform var(--duration-med) var(--ease-editorial);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  section[id] {
+    scroll-margin-top: 7.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

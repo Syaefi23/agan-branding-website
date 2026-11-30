@@ -13,12 +13,11 @@ export function ProcessAboutSection(): React.JSX.Element {
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="mono-label">03 / Proses Kerja</span>
             <h2 className="section-title">
               Terstruktur dari Sketsa hingga Siap Produksi
             </h2>
           </div>
-          <p className="hero-lead" style={{ margin: 0, maxWidth: "40ch" }}>
+          <p className="section-header-lead">
             Setiap keputusan bentuk, warna, dan tata letak dibangun beralasan—bukan
             sekadar menebak selera.
           </p>
@@ -27,8 +26,10 @@ export function ProcessAboutSection(): React.JSX.Element {
         <div className="process-grid">
           {PROCESS_STEPS.map((step) => (
             <article className="process-card" key={step.index}>
-              <span className="mono-label">Tahap {step.index}</span>
-              <h3>{step.title}</h3>
+              <h3 className="process-step-title">
+                <span className="process-step-num">{step.index}</span>
+                <span>{step.title}</span>
+              </h3>
               <p>{step.description}</p>
             </article>
           ))}
@@ -36,13 +37,14 @@ export function ProcessAboutSection(): React.JSX.Element {
 
         <div className="about-strip">
           <div className="about-strip-copy">
-            <span className="mono-label">Di Balik Agan Branding</span>
             <h3>{SITE_CONFIG.designerName}</h3>
-            <p>
-              Brand &amp; Packaging Designer yang berfokus membantu UMKM hingga
-              brand bertumbuh di Indonesia tampil lebih meyakinkan melalui
-              identitas visual, desain kemasan, dan materi promosi yang bersih
-              serta fungsional.
+            <p className="about-role">
+              Founder &amp; Brand/Packaging Designer · Agan Branding
+            </p>
+            <p className="about-bio">
+              Membantu UMKM hingga brand bertumbuh di Indonesia tampil lebih
+              meyakinkan lewat identitas visual, kemasan, dan materi promosi
+              yang bersih serta siap pakai.
             </p>
           </div>
 
@@ -61,7 +63,7 @@ export function ProcessAboutSection(): React.JSX.Element {
               rel="noopener noreferrer"
               target="_blank"
             >
-              {SITE_CONFIG.instagramDesigner.handle} ↗
+              Instagram Desainer {SITE_CONFIG.instagramDesigner.handle} ↗
             </a>
           </div>
         </div>

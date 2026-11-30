@@ -42,6 +42,10 @@ export interface Project {
   readonly deliverables: ReadonlyArray<string>;
   readonly coverImage: string;
   readonly coverAlt: string;
+  readonly coverFit?: "cover" | "contain";
+  readonly coverPosition?: string;
+  readonly coverTrimTop?: boolean;
+  readonly coverBg?: string;
   readonly detailImage?: string;
   readonly detailAlt?: string;
   readonly posterImage: string;
@@ -87,7 +91,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
     approach:
       "Kami menyusun dua arah konsep utuh—ilustrasi maskot karakter Kak Yanti yang ramah dan monogram KY yang elegan—dibangun dari sketsa tangan ke sistem grid presisi, dipadukan palet marun-krem-emas, pattern rempah Nusantara khusus, serta simulasi mockup aplikasi nyata.",
     deliverables: [
-      "2 Konsep Logo Lengkap (Maskot & Monogram KY)",
+      "2 Konsep Logo Lengkap (Maskot & Monogram\u00A0KY)",
       "Proses Sketsa Tangan & Grid Geometris",
       "Pattern Khusus Rempah-Rempah Nusantara",
       "Sistem Warna & Pasangan Tipografi",
@@ -96,6 +100,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
     coverImage: "/assets/projects/kak-yanti/slide-01.webp",
     coverAlt:
       "Presentasi identitas visual Warung Nasi Kak Yanti dengan ilustrasi maskot dan badge maroon",
+    coverTrimTop: true,
     posterImage: "/assets/projects/kak-yanti-poster.webp",
     patternImage: "/assets/projects/kak-yanti/slide-04.webp",
     concepts: [
@@ -191,6 +196,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     ],
     coverImage: "/assets/projects/hackta-cover.webp",
     coverAlt: "Konstruksi grid geometris dan varian logo HACKTA Tech Academy",
+    coverFit: "contain",
+    coverBg: "#ffffff",
     detailImage: "/assets/projects/hackta-detail.webp",
     detailAlt: "Ikon aplikasi dan sistem pola grafis modular HACKTA Tech Academy",
     posterImage: "/assets/projects/hackta-poster.webp",
@@ -218,6 +225,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     ],
     coverImage: "/assets/projects/aurora-cover.webp",
     coverAlt: "Banner logo wordmark Yayasan Aurora Center Education berlatar gradasi biru-ungu",
+    coverFit: "contain",
+    coverBg: "linear-gradient(135deg, #21518a 0%, #262578 45%, #462796 100%)",
     detailImage: "/assets/projects/aurora-emblem.webp",
     detailAlt: "Emblem perisai dan simbol buku Yayasan Aurora Center Education",
     posterImage: "/assets/projects/aurora-poster.webp",

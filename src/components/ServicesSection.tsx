@@ -20,12 +20,11 @@ export function ServicesSection({
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="mono-label">02 / Layanan Utama</span>
             <h2 className="section-title">
               Satu Partner untuk Kebutuhan Visual Produk Anda
             </h2>
           </div>
-          <p className="hero-lead" style={{ margin: 0, maxWidth: "42ch" }}>
+          <p className="section-header-lead">
             Tidak perlu pindah-pindah desainer. Logo, kemasan, hingga materi
             promosi dijaga konsistensinya dari satu studio.
           </p>

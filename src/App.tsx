@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BriefSection } from "./components/BriefSection.tsx";
 import { CaseStudyModal } from "./components/CaseStudyModal.tsx";
 import { Footer } from "./components/Footer.tsx";
@@ -27,8 +27,24 @@ export function App(): React.JSX.Element {
   const [selectedServices, setSelectedServices] = useState<Array<ServiceId>>([
     "desain-logo",
   ]);
+  const [hasUserEditedServices, setHasUserEditedServices] = useState(false);
+  const [lastPreselectedService, setLastPreselectedService] =
+    useState<ServiceId | null>(null);
+  const previousUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
+    const initialHash = window.location.hash;
+    if (
+      initialHash.length > 1 &&
+      parseProjectHash(initialHash) === null &&
+      /^#[a-zA-Z0-9_-]+$/.test(initialHash)
+    ) {
+      const target = document.getElementById(initialHash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
     function handleHashChange(): void {
       const found = findProjectByHash(window.location.hash);
       setActiveSlug(found ? found.slug : null);
@@ -41,6 +57,10 @@ export function App(): React.JSX.Element {
   }, []);
 
   const openProject = useCallback((slug: string) => {
+    if (parseProjectHash(window.location.hash) === null) {
+      previousUrlRef.current =
+        window.location.pathname + window.location.search + window.location.hash;
+    }
     setActiveSlug(slug);
     const nextHash = toProjectHash(slug);
     if (window.location.hash !== nextHash) {
@@ -51,11 +71,17 @@ export function App(): React.JSX.Element {
   const closeProject = useCallback(() => {
     setActiveSlug(null);
     if (parseProjectHash(window.location.hash) !== null) {
-      window.history.pushState(null, "", "#karya");
+      const fallbackUrl =
+        previousUrlRef.current ??
+        window.location.pathname + window.location.search;
+      previousUrlRef.current = null;
+      window.history.replaceState(null, "", fallbackUrl);
     }
   }, []);
 
   const toggleBriefService = useCallback((serviceId: ServiceId) => {
+    setHasUserEditedServices(true);
+    setLastPreselectedService(null);
     setSelectedServices((prev) =>
       prev.includes(serviceId)
         ? prev.filter((item) => item !== serviceId)
@@ -63,16 +89,29 @@ export function App(): React.JSX.Element {
     );
   }, []);
 
-  const selectServiceAndScroll = useCallback((serviceId: ServiceId) => {
-    setActiveSlug(null);
-    setSelectedServices((prev) =>
-      prev.includes(serviceId) ? prev : [...prev, serviceId],
-    );
-    window.history.replaceState(null, "", "#kontak");
-    const target = document.getElementById("kontak");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
+  const selectServiceAndScroll = useCallback(
+    (serviceId: ServiceId) => {
+      setActiveSlug(null);
+      setSelectedServices((prev) => {
+        if (!hasUserEditedServices) {
+          return [serviceId];
+        }
+        return prev.includes(serviceId) ? prev : [...prev, serviceId];
+      });
+      setLastPreselectedService(serviceId);
+      window.history.replaceState(null, "", "#kontak");
+      const target = document.getElementById("kontak");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    },
+    [hasUserEditedServices],
+  );
+
+  const resetServicesToDefault = useCallback(() => {
+    setHasUserEditedServices(false);
+    setLastPreselectedService(null);
+    setSelectedServices(["desain-logo"]);
   }, []);
 
   const activeProject =
@@ -92,6 +131,8 @@ export function App(): React.JSX.Element {
         <ServicesSection onSelectService={selectServiceAndScroll} />
         <ProcessAboutSection />
         <BriefSection
+          lastPreselectedService={lastPreselectedService}
+          onResetServices={resetServicesToDefault}
           onToggleService={toggleBriefService}
           selectedServices={selectedServices}
         />

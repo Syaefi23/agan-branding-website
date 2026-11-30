@@ -27,10 +27,32 @@ function ProjectCard({
       ? "project-card project-card-wide"
       : "project-card";
 
+  const isContain = project.coverFit === "contain";
+  const showHighlights = featuredLayout || wideLayout;
+  const mediaClasses = [
+    "project-card-media",
+    isContain ? "project-card-media-contain" : "",
+    project.coverTrimTop ? "project-card-media-trim" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <article className={cardClass}>
-      <div className="project-card-media">
-        <img alt={project.coverAlt} loading="lazy" src={project.coverImage} />
+      <div
+        className={mediaClasses}
+        style={project.coverBg ? { background: project.coverBg } : undefined}
+      >
+        <img
+          alt={project.coverAlt}
+          loading="lazy"
+          src={project.coverImage}
+          style={
+            project.coverPosition
+              ? { objectPosition: project.coverPosition }
+              : undefined
+          }
+        />
       </div>
 
       <div className="project-card-body">
@@ -44,6 +66,14 @@ function ProjectCard({
 
           <h3 className="project-title">{project.title}</h3>
           <p className="project-summary">{project.summary}</p>
+
+          {showHighlights ? (
+            <ul aria-label="Ringkasan hasil kerja" className="project-deliverable-tags">
+              {project.deliverables.slice(0, 3).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         <div className="project-card-footer">
@@ -88,23 +118,25 @@ export function PortfolioSection({
       <div className="container">
         <div className="section-header">
           <div>
-            <span className="mono-label">01 / Karya Pilihan</span>
             <h2 className="section-title">Bukti Nyata untuk Bisnis &amp; Produk</h2>
           </div>
 
-          <div aria-label="Filter kategori karya" className="filter-bar" role="tablist">
+          <div
+            aria-label="Filter kategori karya"
+            className="filter-bar"
+            role="group"
+          >
             {PROJECT_FILTERS.map((filterOption) => {
               const count = filterProjects(PROJECTS, filterOption.id).length;
               const isSelected = activeFilter === filterOption.id;
               return (
                 <button
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   className={`filter-pill ${isSelected ? "is-active" : ""}`}
                   key={filterOption.id}
                   onClick={() => {
                     setActiveFilter(filterOption.id);
                   }}
-                  role="tab"
                   type="button"
                 >
                   {filterOption.label}
@@ -146,13 +178,20 @@ export function PortfolioSection({
         </div>
 
         <div className="promo-callout">
-          <div>
-            <span className="mono-label">Layanan Gambar Promosi Produk</span>
+          <div className="promo-callout-copy">
+            <h3 className="promo-callout-title">
+              Visual Promosi Produk untuk Marketplace &amp; Sosial Media
+            </h3>
             <p>
-              Butuh visual iklan marketplace, banner promo, atau konten etalase
-              khusus produk Anda? Kami bisa siapkan konsep yang selaras dengan
-              identitas merek Anda.
+              Selain logo dan kemasan, kami menyiapkan paket visual promosi yang
+              seragam dengan karakter brand Anda agar siap pakai di etalase
+              maupun iklan.
             </p>
+            <ul className="promo-format-list">
+              <li>Banner Shopee &amp; Tokopedia</li>
+              <li>Konten Feed &amp; Story Instagram</li>
+              <li>Key Visual Kampanye Produk</li>
+            </ul>
           </div>
           <button
             className="btn btn-secondary"

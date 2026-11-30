@@ -27,7 +27,7 @@ export function AganLogo({
       />
       <text
         fill={fill}
-        fontFamily="'Space Grotesk', 'Plus Jakarta Sans', sans-serif"
+        fontFamily="'Bricolage Grotesque', 'Schibsted Grotesk', sans-serif"
         fontSize="24"
         fontWeight="700"
         letterSpacing="-0.04em"
@@ -38,7 +38,7 @@ export function AganLogo({
       </text>
       <text
         fill={fill}
-        fontFamily="'JetBrains Mono', 'Plus Jakarta Sans', sans-serif"
+        fontFamily="'IBM Plex Mono', monospace"
         fontSize="9.5"
         fontWeight="600"
         letterSpacing="0.2em"

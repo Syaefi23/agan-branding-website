@@ -1,36 +1,36 @@
 :root {
-  /* Color Palette — Editorial Terang & Bersih (aligned with Agan Branding + Porto 1-4) */
-  --bg-paper: #f7f6f2;
+  /* Color Palette — Crisp Gallery Paper & Prussian Ink (aligned with Agan Branding + Porto 1-4) */
+  --bg-paper: #f7f8fa;
   --bg-elevated: #ffffff;
-  --bg-subtle: #efede6;
+  --bg-subtle: #edf0f5;
   --bg-navy: #002654;
   --bg-navy-deep: #001a3a;
 
   --ink-primary: #121316;
-  --ink-secondary: #4a4e59;
-  --ink-muted: #6c717d;
-  --ink-on-navy: #f7f6f2;
-  --ink-on-navy-muted: rgba(247, 246, 242, 0.72);
+  --ink-secondary: #424651;
+  --ink-muted: #565b66;
+  --ink-on-navy: #f7f8fa;
+  --ink-on-navy-muted: rgba(247, 248, 250, 0.78);
 
-  --accent-cobalt: #0b5fd6;
-  --accent-cobalt-hover: #084db0;
-  --accent-cobalt-soft: rgba(11, 95, 214, 0.08);
+  --accent-cobalt: #0f3d7a;
+  --accent-cobalt-hover: #002654;
+  --accent-cobalt-soft: rgba(15, 61, 122, 0.08);
   --danger: #b42318;
   --success: #0d7a43;
 
   --border-hairline: rgba(18, 19, 22, 0.11);
   --border-strong: rgba(18, 19, 22, 0.24);
-  --border-on-navy: rgba(247, 246, 242, 0.16);
+  --border-on-navy: rgba(247, 248, 250, 0.16);
 
   /* Typography */
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Bricolage Grotesque", "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Layout */
   --container-max: 1320px;
   --gutter: clamp(1.125rem, 3vw, 2.75rem);
-  --section-gap: clamp(4.5rem, 8vw, 7.5rem);
+  --section-gap: clamp(4rem, 7.5vw, 7rem);
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
