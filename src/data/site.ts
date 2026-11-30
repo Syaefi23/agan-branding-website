@@ -20,6 +20,12 @@ export interface SiteConfig {
   readonly instagramBrand: SocialLink;
   readonly instagramDesigner: SocialLink;
   /**
+   * URL Katalog Portfolio Lengkap (Notion Site / Canva / Google Drive / PDF publik).
+   * Jika kosong (""), tombol "Lihat Semua Karya" otomatis membuka WhatsApp untuk meminta katalog.
+   */
+  readonly portfolioCatalogUrl: string;
+  readonly portfolioCatalogRequestText: string;
+  /**
    * Opsi kisaran budget untuk Form Brief. Ubah atau sesuaikan kapan saja.
    */
   readonly budgetOptions: ReadonlyArray<string>;
@@ -40,6 +46,9 @@ export const SITE_CONFIG: SiteConfig = {
     handle: "@vanbnlf",
     url: "https://www.instagram.com/vanbnlf/",
   },
+  portfolioCatalogUrl: "",
+  portfolioCatalogRequestText:
+    "Halo Agan Branding! Boleh kirimkan link katalog portfolio lengkap agar saya bisa melihat lebih banyak karya?",
   budgetOptions: [
     "< Rp 2 Juta",
     "Rp 2 – 5 Juta",

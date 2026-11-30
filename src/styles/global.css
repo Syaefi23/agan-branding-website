@@ -95,10 +95,10 @@ a {
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
   font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.01em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -110,7 +110,7 @@ a {
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.78rem 1.35rem;
-  border-radius: var(--radius-btn);
+  border-radius: var(--radius-control);
   border: 1.5px solid transparent;
   font-family: var(--font-body);
   font-weight: 700;
@@ -134,14 +134,14 @@ a {
 }
 
 .btn-primary {
-  background-color: var(--accent-cobalt);
-  border-color: var(--accent-cobalt);
+  background-color: var(--bg-navy);
+  border-color: var(--bg-navy);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-cobalt-hover);
-  border-color: var(--accent-cobalt-hover);
+  background-color: var(--bg-navy-luminous);
+  border-color: var(--bg-navy-luminous);
 }
 
 .btn-ink {
@@ -151,18 +151,18 @@ a {
 }
 
 .btn-ink:hover {
-  background-color: var(--accent-cobalt);
-  border-color: var(--accent-cobalt);
+  background-color: var(--bg-navy-luminous);
+  border-color: var(--bg-navy-luminous);
 }
 
 .btn-secondary {
   background-color: transparent;
-  border-color: var(--ink);
-  color: var(--ink);
+  border: 1.5px solid var(--bg-navy);
+  color: var(--bg-navy);
 }
 
 .btn-secondary:hover {
-  background-color: var(--ink);
+  background-color: var(--bg-navy);
   color: #ffffff;
 }
 

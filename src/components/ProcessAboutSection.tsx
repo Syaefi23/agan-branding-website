@@ -29,6 +29,20 @@ export function ProcessAboutSection(): React.JSX.Element {
         </div>
 
         <div className="about-colophon">
+          <svg
+            aria-hidden="true"
+            className="about-colophon-watermark"
+            fill="none"
+            viewBox="0 0 42 44"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              clipRule="evenodd"
+              d="M21 3C11.059 3 5 9.8 5 21v17a2.5 2.5 0 0 0 2.5 2.5h7.2A2.5 2.5 0 0 0 17.2 38V24.8h-1.1c-2 0-3-2.2-1.6-3.7l5-5.6a1.9 1.9 0 0 1 3 0l5 5.6c1.4 1.5.4 3.7-1.6 3.7h-1.1V38a2.5 2.5 0 0 0 2.5 2.5h7.2A2.5 2.5 0 0 0 37 38V21C37 9.8 30.941 3 21 3Z"
+              fill="currentColor"
+              fillRule="evenodd"
+            />
+          </svg>
           <div className="about-strip-copy">
             <h3>{SITE_CONFIG.designerName}</h3>
             <p className="about-role">

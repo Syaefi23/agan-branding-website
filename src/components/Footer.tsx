@@ -7,6 +7,13 @@ export function Footer(): React.JSX.Element {
     SITE_CONFIG.whatsappNumber,
     SITE_CONFIG.whatsappGreeting,
   );
+  const catalogUrl =
+    SITE_CONFIG.portfolioCatalogUrl.trim() !== ""
+      ? SITE_CONFIG.portfolioCatalogUrl
+      : buildWhatsAppUrl(
+          SITE_CONFIG.whatsappNumber,
+          SITE_CONFIG.portfolioCatalogRequestText,
+        );
 
   return (
     <footer className="site-footer">
@@ -26,6 +33,11 @@ export function Footer(): React.JSX.Element {
               <ul>
                 <li>
                   <a href="#karya">Karya Pilihan</a>
+                </li>
+                <li>
+                  <a href={catalogUrl} rel="noopener noreferrer" target="_blank">
+                    Katalog Lengkap ↗
+                  </a>
                 </li>
                 <li>
                   <a href="#layanan">Layanan</a>

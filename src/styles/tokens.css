@@ -1,39 +1,46 @@
 :root {
-  /* Color Palette — Layered Exhibition Poster Wall (Newsprint Stock, Deep Ink Navy, Print Cobalt) */
-  --bg-paper: #f3f3ef;
+  /* Color Palette — Official Deep Ocean Navy Anchor (#002654 -> #003e85) + Crisp Gallery Paper */
+  --bg-paper: #f4f4f1;
   --bg-elevated: #ffffff;
-  --bg-subtle: #e9e9e3;
-  --ink: #0a1a33;
-  --ink-primary: #0a1a33;
-  --ink-secondary: #343d4c;
-  --ink-muted: #4b5563;
-  --bg-navy: #0a1a33;
-  --ink-on-navy: #f3f3ef;
-  --ink-on-navy-muted: rgba(243, 243, 239, 0.8);
+  --bg-subtle: #e9ecf2;
+  --ink: #002654;
+  --ink-primary: #002654;
+  --ink-secondary: #33435a;
+  --ink-muted: #4b5a70;
+  --bg-navy: #002654;
+  --bg-navy-luminous: #003e85;
+  --bg-navy-gradient: linear-gradient(145deg, #002654 0%, #003e85 100%);
+  --ink-on-navy: #f4f4f1;
+  --ink-on-navy-muted: rgba(244, 244, 241, 0.84);
 
   --accent-cobalt: #0057c8;
-  --accent-cobalt-hover: #003e94;
+  --accent-cobalt-hover: #003e85;
   --accent-cobalt-soft: rgba(0, 87, 200, 0.08);
   --accent-crimson: #b91c3a;
+  --wa-green: #25d366;
+  --wa-green-dark: #15803d;
   --danger: #b42318;
   --success: #0d7a43;
 
-  --rule-ink: #0a1a33;
-  --rule-subtle: rgba(10, 26, 51, 0.22);
-  --border-hairline: rgba(10, 26, 51, 0.2);
-  --border-strong: #0a1a33;
-  --rule-on-navy: rgba(243, 243, 239, 0.22);
+  --rule-ink: #002654;
+  --rule-subtle: rgba(0, 38, 84, 0.18);
+  --border-hairline: rgba(0, 38, 84, 0.16);
+  --border-strong: #002654;
+  --rule-on-navy: rgba(244, 244, 241, 0.22);
 
-  /* Typography — Condensed Exhibition Display + Crisp Grotesque Body (Zero Monospace) */
-  --font-display: "Barlow Condensed", "Schibsted Grotesk", system-ui, sans-serif;
+  /* Typography — Rounded Geometric Logo Display + Crisp Grotesque Body (Zero Monospace) */
+  --font-display: "Rubik", "Schibsted Grotesk", system-ui, sans-serif;
   --font-body: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
 
-  /* Spacing & Sharp Print Geometry */
+  /* Spacing & Arch-Aligned Geometry */
   --container-max: 1360px;
   --gutter: clamp(1rem, 3vw, 2.5rem);
   --section-gap: clamp(3.5rem, 6.5vw, 5.75rem);
   --radius-none: 0px;
-  --radius-btn: 2px;
+  --radius-frame: 12px;
+  --radius-control: 8px;
+  --radius-btn: 8px;
+  --radius-arch-top: 28px 28px 12px 12px;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);

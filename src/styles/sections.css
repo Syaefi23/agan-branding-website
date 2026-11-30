@@ -155,10 +155,10 @@
 .poster-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.1rem, 6.2vw, 5.25rem);
+  font-size: clamp(2.45rem, 4.8vw, 4.1rem);
   font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.015em;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -218,7 +218,7 @@
   flex-direction: column;
   padding: 0;
   border: 2px solid var(--ink);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-frame);
   background-color: var(--bg-elevated);
   overflow: hidden;
   text-align: left;
@@ -425,7 +425,7 @@
   }
 
   .poster-title {
-    font-size: clamp(2.55rem, 11.5vw, 3.4rem);
+    font-size: clamp(2.05rem, 8.8vw, 2.85rem);
   }
 
   .poster-collage {
@@ -464,7 +464,7 @@
 .filter-pill {
   min-height: 2.5rem;
   padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--ink);
   background-color: var(--bg-elevated);
   font-size: 0.875rem;
@@ -502,7 +502,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   background-color: var(--bg-elevated);
   border: 2px solid var(--rule-ink);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-frame);
   overflow: hidden;
   cursor: pointer;
   transition:
@@ -526,7 +526,7 @@
   flex-direction: column;
   background-color: var(--bg-elevated);
   border: 2px solid var(--rule-ink);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-frame);
   overflow: hidden;
   cursor: pointer;
   transition: border-color var(--duration-fast) ease;
@@ -629,7 +629,7 @@
   align-items: center;
   padding: 0.25rem 0.58rem;
   border: 1.5px solid var(--rule-ink);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   background-color: var(--bg-paper);
   color: var(--ink);
   font-size: 0.74rem;
@@ -641,9 +641,10 @@
 .project-title {
   margin: 0.8rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+  font-size: clamp(1.45rem, 2.25vw, 2rem);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
@@ -666,7 +667,7 @@
 .project-deliverable-tags li {
   padding: 0.28rem 0.6rem;
   border: 1px solid var(--rule-subtle);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   background-color: var(--bg-paper);
   font-size: 0.78rem;
   font-weight: 600;
@@ -716,7 +717,7 @@
   gap: 1.5rem;
   margin-top: 1.75rem;
   padding: clamp(1.25rem, 2.8vw, 1.85rem);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-frame);
   border: 2px solid var(--rule-ink);
   background-color: var(--bg-elevated);
 }
@@ -728,10 +729,12 @@
 .promo-callout-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -753,6 +756,7 @@
 .promo-format-list li {
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--rule-ink);
+  border-radius: var(--radius-control);
   background-color: var(--bg-paper);
   font-size: 0.8rem;
   font-weight: 600;
@@ -917,9 +921,12 @@
 }
 
 .about-colophon {
+  position: relative;
+  overflow: hidden;
   margin-top: 1.75rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  background-color: var(--ink);
+  border-radius: var(--radius-frame);
+  background: var(--bg-navy-gradient);
   color: var(--ink-on-navy);
   display: flex;
   flex-wrap: wrap;
@@ -928,16 +935,31 @@
   gap: 1.5rem;
 }
 
+.about-colophon-watermark {
+  position: absolute;
+  right: clamp(0.75rem, 3vw, 2.25rem);
+  bottom: -1.5rem;
+  width: clamp(9rem, 16vw, 13.5rem);
+  height: auto;
+  color: #ffffff;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .about-strip-copy {
+  position: relative;
+  z-index: 1;
   max-width: 52ch;
 }
 
 .about-strip-copy h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #ffffff;
 }
@@ -958,6 +980,8 @@
 }
 
 .social-pills {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
@@ -1064,7 +1088,7 @@
 
 .brief-form-card {
   padding: clamp(1.35rem, 3.2vw, 2.25rem);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-frame);
   border: 2px solid var(--rule-ink);
   background-color: var(--bg-elevated);
 }
@@ -1132,7 +1156,7 @@
 .select-chip {
   min-height: 2.4rem;
   padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--rule-ink);
   background-color: var(--bg-paper);
   font-size: 0.875rem;
@@ -1157,7 +1181,7 @@
 .form-textarea {
   width: 100%;
   padding: 0.8rem 0.95rem;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--rule-ink);
   background-color: #ffffff;
   font-size: 0.95rem;
@@ -1247,9 +1271,9 @@
 
 /* Footer */
 .site-footer {
-  background-color: var(--ink);
+  background: var(--bg-navy-gradient);
   color: var(--ink-on-navy);
-  padding: clamp(3rem, 6vw, 4.5rem) 0 2.5rem;
+  padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(4.75rem, 8vw, 3.25rem);
   border-top: 2px solid var(--rule-ink);
 }
 
@@ -1316,12 +1340,12 @@
   color: var(--ink-on-navy-muted);
 }
 
-/* Case Study Modal — Sharp Exhibition Sheet */
+/* Case Study Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background-color: rgba(10, 26, 51, 0.72);
+  background-color: rgba(0, 38, 84, 0.72);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -1332,7 +1356,7 @@
 .modal-sheet {
   width: min(1140px, 100%);
   background-color: var(--bg-paper);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-frame);
   overflow: hidden;
   border: 2px solid var(--rule-ink);
   box-shadow: 0 32px 72px -24px rgba(0, 0, 0, 0.45);
@@ -1365,7 +1389,7 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--rule-ink);
   background-color: var(--bg-elevated);
   font-size: 0.85rem;
@@ -1389,9 +1413,10 @@
 .modal-hero-header h2 {
   margin: 0.65rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-size: clamp(1.85rem, 3.5vw, 2.85rem);
   font-weight: 800;
-  line-height: 0.96;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -1418,7 +1443,7 @@
 }
 
 .modal-frame {
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-frame);
   overflow: hidden;
   border: 1.5px solid var(--rule-ink);
   background-color: var(--bg-elevated);
@@ -1430,6 +1455,7 @@
 
 .modal-deliverables-box {
   padding: 1.35rem;
+  border-radius: var(--radius-frame);
   border: 1.5px solid var(--rule-ink);
   background-color: var(--bg-elevated);
 }
@@ -1475,7 +1501,7 @@
 .concept-tab {
   min-height: 2.65rem;
   padding: 0.6rem 1.1rem;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--rule-ink);
   background-color: var(--bg-elevated);
   font-weight: 700;
@@ -1522,7 +1548,7 @@
   justify-content: space-between;
   min-height: 5.5rem;
   padding: 0.75rem;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--rule-ink);
   text-align: left;
   cursor: pointer;
@@ -1578,5 +1604,128 @@
   .modal-narrative,
   .concept-two-col {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Portfolio Catalog Archive Banner */
+.catalog-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 1.75rem;
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  border-radius: var(--radius-frame);
+  border: 2px solid var(--bg-navy);
+  background-color: var(--bg-elevated);
+}
+
+.catalog-banner-copy {
+  max-width: 58ch;
+}
+
+.catalog-banner-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.catalog-banner-copy p {
+  margin: 0.45rem 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+}
+
+/* Floating Brand-Unity WhatsApp CTA */
+.floating-wa {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.floating-wa-label {
+  display: none;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-navy);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgba(0, 38, 84, 0.55);
+}
+
+.floating-wa-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  background: var(--bg-navy-gradient);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  color: #ffffff;
+  box-shadow: 0 12px 28px -8px rgba(0, 38, 84, 0.48);
+  transition:
+    transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) ease;
+}
+
+.floating-wa:hover .floating-wa-btn {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 16px 32px -8px rgba(0, 38, 84, 0.6);
+}
+
+.floating-wa-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background-color: var(--wa-green);
+  border: 2px solid #ffffff;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .floating-wa-label {
+    display: inline-flex;
+    opacity: 0;
+    transform: translateX(6px);
+    pointer-events: none;
+    transition:
+      opacity var(--duration-fast) ease,
+      transform var(--duration-fast) var(--ease-editorial);
+  }
+
+  .floating-wa:hover .floating-wa-label,
+  .floating-wa:focus-visible .floating-wa-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .floating-wa-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .floating-wa-btn svg {
+    width: 22px;
+    height: 22px;
   }
 }

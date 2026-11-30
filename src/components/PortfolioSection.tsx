@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { Project, ProjectFilter } from "../data/projects.ts";
 import { PROJECT_FILTERS, PROJECTS } from "../data/projects.ts";
 import type { ServiceId } from "../data/site.ts";
+import { SITE_CONFIG } from "../data/site.ts";
+import { buildWhatsAppUrl } from "../lib/brief.ts";
 import { filterProjects } from "../lib/projects.ts";
 
 interface PortfolioSectionProps {
@@ -199,6 +201,32 @@ export function PortfolioSection({
           >
             Konsultasi Visual Promosi →
           </button>
+        </div>
+
+        <div className="catalog-banner">
+          <div className="catalog-banner-copy">
+            <h3 className="catalog-banner-title">Katalog Karya Lengkap</h3>
+            <p>
+              Halaman ini menampilkan 4 studi kasus terkurasi. Jelajahi arsip
+              desain logo, kemasan, dan visual promosi lainnya di katalog penuh
+              Agan Branding.
+            </p>
+          </div>
+          <a
+            className="btn btn-primary"
+            href={
+              SITE_CONFIG.portfolioCatalogUrl.trim() !== ""
+                ? SITE_CONFIG.portfolioCatalogUrl
+                : buildWhatsAppUrl(
+                    SITE_CONFIG.whatsappNumber,
+                    SITE_CONFIG.portfolioCatalogRequestText,
+                  )
+            }
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Lihat Semua Karya ↗
+          </a>
         </div>
       </div>
     </section>
