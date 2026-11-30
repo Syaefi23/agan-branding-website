@@ -46,7 +46,7 @@ export const SITE_CONFIG: SiteConfig = {
     handle: "@vanbnlf",
     url: "https://www.instagram.com/vanbnlf/",
   },
-  portfolioCatalogUrl: "",
+  portfolioCatalogUrl: "https://canva.link/hgjg4jvu74gcttx",
   portfolioCatalogRequestText:
     "Halo Agan Branding! Boleh kirimkan link katalog portfolio lengkap agar saya bisa melihat lebih banyak karya?",
   budgetOptions: [
