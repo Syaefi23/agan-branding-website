@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BriefSection } from "./components/BriefSection.tsx";
 import { CaseStudyModal } from "./components/CaseStudyModal.tsx";
+import { ClientsSection } from "./components/ClientsSection.tsx";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { Header } from "./components/Header.tsx";
@@ -129,6 +130,7 @@ export function App(): React.JSX.Element {
           onOpenProject={openProject}
           onSelectServiceAndScroll={selectServiceAndScroll}
         />
+        <ClientsSection onOpenProject={openProject} />
         <ServicesSection onSelectService={selectServiceAndScroll} />
         <ProcessAboutSection />
         <BriefSection
